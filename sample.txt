@@ -1,0 +1,28 @@
+#include <stdio.h>
+#define MAX 100
+
+/*
+   This is a multi-line comment.
+   It tests multi-line comment recognition.
+*/
+
+int main(void)
+{
+    int a = 10;
+    float b = 3.14f;
+    char letter = 'A';
+    int hex = 0x1A;
+
+    // This is a single-line comment
+
+    a = a + 5;
+    a++;
+
+    if (a >= 15 && a != 20)
+    {
+        printf("Hello World\n");
+    }
+
+    return 0;
+}
+
