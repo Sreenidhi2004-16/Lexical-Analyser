@@ -1,92 +1,76 @@
-🔤 Lexical Analyzer
+# ➗ Arbitrary Precision Calculator (APC)
 
-1. Project Title
+## 1. Project Title
+**Arbitrary Precision Calculator using Doubly Linked Lists in C**
 
-Lexical Analyzer for C Source Code
+## 2. Project Overview
+C's built-in types overflow quickly (a `long long` holds about 19 digits). This calculator performs addition, subtraction, multiplication and division on integers of **any length** by storing each number as a doubly linked list, one decimal digit per node, and doing the arithmetic digit by digit like on paper. Numbers and the operator are given as command-line arguments.
 
-2. Project Overview
+## 3. Features
+- Add, subtract, multiply and divide very large integers
+- Supports negative numbers (sign handling)
+- Integer division, with the quotient truncated toward zero
+- Detects invalid numbers, invalid operators and division by zero
+- Frees all allocated memory before exiting
+- Modular design: one source file per operation
 
-A lexical analyzer is the first phase of a compiler. This program reads a C source file character by character, splits it into tokens, and prints each token along with its type.
+## 4. Technologies Used
+- C programming language
+- GCC compiler and `make`
+- Linux / Unix terminal
 
-3. Features
+## 5. Concepts Used
+- Doubly linked lists
+- Dynamic memory allocation (`malloc`, `free`)
+- Command-line arguments (`argc`, `argv`)
+- Structures and pointers
+- Digit-by-digit arithmetic with carry and borrow
+- Long division (repeated subtraction per digit)
+- Absolute-value comparison and sign handling
+- Multi-file programs and Makefile
 
-• Recognizes and classifies:
-  ◦ Keywords (C89 to C11 keyword list)
-  ◦ Identifiers
-  ◦ Integer constants (including hexadecimal such as 0x1A)
-  ◦ Floating-point constants (such as 3.14f)
-  ◦ String literals and character constants
-  ◦ Operators (single and multi-character, such as ++, >=, &&, !=)
-  ◦ Special symbols (( ) { } [ ] ; , .)
-  ◦ Preprocessor directives (#include, #define)
-  ◦ Single-line (//) and multi-line (/* */) comments
-  ◦ Unknown tokens
-• Prints a clean, aligned token table
-• Checks the command-line arguments and reports file open errors
+## 6. Project Structure
+```
+APC/
+├── main.c      # Argument parsing and operation dispatch
+├── main.h      # BigInt / Dlist structures and shared prototypes
+├── bigint.c    # Parse, print, append/prepend, compare, normalize helpers
+├── add.c / add.h
+├── sub.c / sub.h
+├── mul.c / mul.h
+├── div.c / div.h
+└── makefile
+```
 
-4. Technologies Used
-
-• C programming language
-• GCC compiler
-• Linux / Unix terminal
-
-5. Concepts Used
-
-• File handling (fopen, fgetc, ungetc)
-• Character classification (isalpha, isdigit, isalnum, isspace)
-• String comparison and lookup in a keyword table
-• Finite-state style scanning logic
-• Lookahead to detect multi-character operators and comments
-• Formatted output (printf with width specifiers)
-
-6. Project Structure
-
-Lexical Analyzer/
-├── main.c        # Reads the file name, opens it, prints the heading
-├── lexer.c       # Tokenizing and classification logic
-├── lexer.h       # Prototypes and constants
-└── sample.txt    # Sample C code to test the analyzer
-
-7. Compilation Instructions
-
-gcc main.c lexer.c -o lexer
-./lexer sample.txt
+## 7. Compilation Instructions
+```bash
+make
+./output.exe <num1> <operator> <num2>
+```
+Quote `*` so the shell does not expand it:
+```bash
+./output.exe 123 "*" 456
+```
+To clean up: `make clean`
 
 ## 8. Sample Output
-Input (`sample.txt`):
-```c
-#include <stdio.h>
-int main(void)
-{
-    int a = 10;
-    float b = 3.14f;
-    int hex = 0x1A;
-    // This is a single-line comment
-    a++;
-    if (a >= 15 && a != 20)
-        printf("Hello World\n");
-}
 ```
-Output (excerpt):
-```
-TOKEN                          : TOKEN TYPE
---------------------------------------------------
-#include <stdio.h>             : PREPROCESSOR DIRECTIVE
-int                            : KEYWORD
-main                           : IDENTIFIER
-(                              : SPECIAL SYMBOL
-void                           : KEYWORD
-)                              : SPECIAL SYMBOL
-int                            : KEYWORD
-a                              : IDENTIFIER
-=                              : OPERATOR
-10                             : INTEGER CONSTANT
-3.14f                          : FLOAT CONSTANT
-0x1A                           : INTEGER CONSTANT
-// This is a single-line comment : SINGLE-LINE COMMENT
-++                             : OPERATOR
->=                             : OPERATOR
-&&                             : OPERATOR
-!=                             : OPERATOR
-"Hello World\n"                : STRING LITERAL
+$ ./output.exe 123456789012345678901234567890 + 987654321098765432109876543210
+1111111110111111111011111111100
+
+$ ./output.exe 99999999999999999999 - 1
+99999999999999999998
+
+$ ./output.exe 12345678901234567890 "*" 98765432109876543210
+1219326311370217952237463801111263526900
+
+$ ./output.exe 100000000000000000000 / 7
+14285714285714285714
+
+$ ./output.exe -250 + 100
+-150
+
+$ ./output.exe 5 / 0
+Error: Invalid operator or division by zero
+
 
